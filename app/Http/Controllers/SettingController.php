@@ -42,6 +42,7 @@ class SettingController extends Controller
             'location' => 'nullable|string',
             'tagline' => 'nullable|string',
             'contact' => 'nullable|string',
+            'contact2' => 'nullable|string',
             'groupPhoto' => 'nullable|string',
             'group_photo' => 'nullable|string',
         ]);
