@@ -14,7 +14,7 @@ class StatsController extends Controller
 
         $total = $invitations->count();
         $schools = $invitations->where('category', 'SMP')->count();
-        $quota = $invitations->sum('quota');
+        $quota = $invitations->sum('quota');w\
 
         $registered = $invitations->reduce(function ($sum, $inv) {
             return $sum + ($inv->category === 'SMP' ? $inv->members->count() : $inv->quota);

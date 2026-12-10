@@ -23,13 +23,13 @@ class InvitationController extends Controller
             $term = '%' . $request->search . '%';
             $query->where(function ($q) use ($term) {
                 $q->where('name', 'like', $term)
-                  ->orWhere('code', 'like', $term)
-                  ->orWhere('institution', 'like', $term)
-                  ->orWhere('principal', 'like', $term)
-                  ->orWhere('pic', 'like', $term)
-                  ->orWhere('student', 'like', $term)
-                  ->orWhere('phone', 'like', $term)
-                  ->orWhere('seat', 'like', $term);
+                    ->orWhere('code', 'like', $term)
+                    ->orWhere('institution', 'like', $term)
+                    ->orWhere('principal', 'like', $term)
+                    ->orWhere('pic', 'like', $term)
+                    ->orWhere('student', 'like', $term)
+                    ->orWhere('phone', 'like', $term)
+                    ->orWhere('seat', 'like', $term);
             });
         }
 
@@ -128,12 +128,29 @@ class InvitationController extends Controller
         }
 
         $invitation = new Invitation();
+
+        if (! empty($validated['id'])) {
+            $invitation->id = $validated['id'];
+        }
+
+        $invitation->code = $this->generateUniqueCode();
+
+
+        do {
+            $code = strtoupper(
+                substr(str_shuffle('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'), 0, 5)
+            );
+        } while (Invitation::where('code', $code)->exists());
+
+        $invitation->code = $code;
+
         if (! empty($validated['id'])) {
             $invitation->id = $validated['id'];
         }
         if (! empty($validated['code'])) {
             $invitation->code = $validated['code'];
         }
+        $invitation->code = $this->generateUniqueCode();
 
         $invitation->name = $validated['name'];
         $invitation->category = $validated['category'];
@@ -319,6 +336,18 @@ class InvitationController extends Controller
             'success' => true,
             'message' => 'Undangan berhasil dihapus.',
         ]);
+    }
+
+
+    private function generateUniqueCode(): string
+    {
+        do {
+            $code = strtoupper(substr(str_shuffle(
+                'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
+            ), 0, 5));
+        } while (Invitation::where('code', $code)->exists());
+
+        return $code;
     }
 
     public function import(Request $request): JsonResponse
