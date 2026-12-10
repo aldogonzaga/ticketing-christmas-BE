@@ -20,6 +20,7 @@ class SettingController extends Controller
                 'location' => '',
                 'tagline' => 'Merajut Kasih, Berbagi Damai & Sukacita Natal',
                 'contact' => '',
+                'contact2' => '',
                 'group_photo' => '',
             ]
         );
@@ -51,6 +52,7 @@ class SettingController extends Controller
         if (array_key_exists('location', $validated)) $setting->location = $validated['location'];
         if (array_key_exists('tagline', $validated)) $setting->tagline = $validated['tagline'];
         if (array_key_exists('contact', $validated)) $setting->contact = $validated['contact'];
+        if (array_key_exists('contact2', $validated)) $setting->contact2 = $validated['contact2'];
         if (array_key_exists('groupPhoto', $validated) || array_key_exists('group_photo', $validated)) {
             $setting->group_photo = $validated['groupPhoto'] ?? $validated['group_photo'] ?? '';
         }

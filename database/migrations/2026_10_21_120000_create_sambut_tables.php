@@ -55,6 +55,7 @@ return new class extends Migration
             $table->string('location')->nullable();
             $table->string('tagline', 500)->nullable()->default('Celebrating Together in Joy and Unity');
             $table->string('contact')->nullable();
+            $table->string('contact2')->nullable();
             $table->text('group_photo')->nullable();
             $table->timestamps();
         });

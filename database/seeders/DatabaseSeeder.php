@@ -34,6 +34,7 @@ class DatabaseSeeder extends Seeder
                 'location' => '',
                 'tagline' => 'Merajut Kasih, Berbagi Damai & Sukacita Natal',
                 'contact' => '',
+                'contact2' => '',
                 'group_photo' => '',
             ]
         );

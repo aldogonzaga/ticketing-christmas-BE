@@ -16,6 +16,7 @@ class Setting extends Model
         'location',
         'tagline',
         'contact',
+        'contact2',
         'group_photo',
     ];
 
