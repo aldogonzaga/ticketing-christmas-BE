@@ -92,6 +92,15 @@ class CheckInController extends Controller
             }
         }
 
+        if ($invitation->quota <= 1) {
+            if (($validated['count'] ?? 1) > 1 || count($attendeeNames) > 1) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Tiket ini hanya berlaku untuk satu orang.',
+                ], 422);
+            }
+        }
+
         // Save attendees as Member records
         if (! empty($attendeeNames)) {
             foreach ($attendeeNames as $attName) {
